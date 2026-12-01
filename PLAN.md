@@ -24,10 +24,14 @@ Tests: `backend/tests/test_document_service.py`, `frontend/src/components/Docume
 
 ### continue-implementation — Continue implementation and resolve known failures
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
+
+Implementation: `backend/app/api/documents.py`
+
+Tests: `backend/tests/test_document_service.py`
 
 ---
 
