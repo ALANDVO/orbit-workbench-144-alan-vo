@@ -104,6 +104,7 @@ class DetectChangesRequest(BaseModel):
 
 
 class NodeChangeInfo(BaseModel):
+    summary: Optional[str] = None
     structure: str
     node_id: Optional[int] = None
     old_hash: Optional[str] = None
@@ -389,6 +390,7 @@ async def detect_changes(
         changed_info = [
             NodeChangeInfo(
                 structure=c.get("structure", ""),
+                summary=c.get("summary"),
                 node_id=c.get("node_id"),
                 old_hash=c.get("old_hash"),
                 new_hash=c.get("content_hash", ""),
@@ -400,6 +402,7 @@ async def detect_changes(
         new_nodes = [
             NodeChangeInfo(
                 structure=n.get("structure", ""),
+                summary=n.get("summary"),
                 node_id=None,
                 old_hash=None,
                 new_hash=n.get("content_hash", ""),

@@ -1,6 +1,14 @@
 # Changelog
 
+## 1.7.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.6.0 — work-in-progress checkpoint
+
+### 1.6.1
+- Add `summary` field to `NodeChangeInfo` model in detect-changes endpoint response
+- Populate `summary` from node data in `detect_changes` endpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
 
