@@ -9,7 +9,7 @@
       "acceptance": [
         "Backend API endpoint `/documents/{doc_id}/detect-changes` returns changed/new/unchanged nodes",
         "Frontend Diff tab allows pasting JSON node data and displays diff results",
-        "All backend tests pass (15/15)",
+        "All backend tests pass (16/16 including new edge case test)",
         "All frontend tests pass (14/14)"
       ],
       "implementation": [
@@ -27,7 +27,7 @@
     {
       "id": "continue-implementation",
       "title": "Continue implementation and resolve known failures",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
