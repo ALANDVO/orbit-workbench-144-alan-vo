@@ -167,35 +167,6 @@ class TestIncrementalIndexService:
         assert len(versions) == 1
         assert versions[0].version_number == 1
 
-class TestIncrementalIndexService:
-    async def test_compute_node_hash(self, inc_service):
-        hash1 = inc_service.compute_node_hash("content")
-        hash2 = inc_service.compute_node_hash("content")
-        hash3 = inc_service.compute_node_hash("different")
-        assert hash1 == hash2
-        assert hash1 != hash3
-
-    async def test_detect_changed_nodes(self, inc_service, doc_service):
-        doc = await doc_service.create_document("test.pdf", b"content", 10)
-        await doc_service.create_node(doc.id, "1", "Chapter 1", "Original content")
-        await doc_service.create_node(doc.id, "2", "Chapter 2", "Unchanged")
-
-        new_nodes = [
-            {"structure": "1", "summary": "Modified content"},
-            {"structure": "2", "summary": "Unchanged"},
-            {"structure": "3", "summary": "New chapter"},
-        ]
-
-        changed, new, unchanged = await inc_service.detect_changed_nodes(doc.id, new_nodes)
-        assert len(changed) == 1
-        assert changed[0]["structure"] == "1"
-        assert "node_id" in changed[0]
-        assert "content_hash" in changed[0]
-        assert len(new) == 1
-        assert new[0]["structure"] == "3"
-        assert "content_hash" in new[0]
-        assert len(unchanged) == 1
-
     async def test_detect_changed_nodes_all_new(self, inc_service, doc_service):
         """Test detect_changed_nodes when document has no existing nodes."""
         doc = await doc_service.create_document("test.pdf", b"content", 10)
